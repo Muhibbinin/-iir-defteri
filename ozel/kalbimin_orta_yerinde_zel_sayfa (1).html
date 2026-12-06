@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Bir Mektup 💌</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --parchment: #fcf9f2;
+      --ink: #2b1810;
+      --envelope-front: #ebe0d0;
+      --envelope-flap: #e2d4c0;
+      --envelope-shadow: rgba(43, 24, 16, 0.15);
+      --seal-red: #8a1c14;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(ellipse at 50% 30%, #1f1412 0%, #120b0a 60%, #080504 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+      perspective: 1200px;
+    }
+
+    .font-serif-classic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient Warm Glow */
+    .candlelight {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, rgba(225, 29, 72, 0.05) 50%, transparent 75%);
+      filter: blur(50px);
+      pointer-events: none;
+      animation: pulse-glow 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse-glow {
+      0% { opacity: 0.6; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Envelope 3D Container */
+    .envelope-wrapper {
+      position: relative;
+      width: 90vw;
+      max-width: 520px;
+      height: 340px;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: calc(min(90vw, 520px) / 2) solid transparent;
+      border-right: calc(min(90vw, 520px) / 2) solid transparent;
+      border-top: 175px solid var(--envelope-flap);
+      transform-origin: top;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 145px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b91c1c, #7f1d1d 70%, #450a0a);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.25);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.3s ease, opacity 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Inner Paper Letter */
+    .paper-letter {
+      position: absolute;
+      top: 10px;
+      left: 5%;
+      width: 90%;
+      min-height: 310px;
+      background: var(--parchment);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      padding: 2.25rem 2rem;
+      transform-origin: bottom center;
+      transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.8s ease;
+      z-index: 2;
+      opacity: 0.95;
+    }
+
+    /* Unfolded State (Opened) */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    .envelope-wrapper.is-open .paper-letter {
+      transform: translateY(-90px) scale(1.04);
+      z-index: 15;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      opacity: 1;
+    }
+
+    /* Subtle Paper Texture Lines */
+    .paper-texture {
+      background-image: 
+        radial-gradient(#eedcc9 1px, transparent 1px),
+        linear-gradient(to bottom, transparent calc(100% - 1px), rgba(180, 150, 130, 0.15) 100%);
+      background-size: 24px 24px, 100% 2.2rem;
+      line-height: 2.2rem;
+    }
+
+    /* Sound indicator spinning */
+    @keyframes spin-record {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spinning-disc {
+      animation: spin-record 5s linear infinite;
+    }
+    .paused-disc {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 selection:bg-amber-100 selection:text-amber-950">
+
+  <!-- Ambient canvas for subtle warm dust / embers -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="candlelight top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Main Audio Element (Supports local MP3, fallback melody generated via Web Audio) -->
+  <audio id="bgSong" loop preload="auto">
+    <source src="yalin-cumhuriyet.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Interactive Letter Stage -->
+  <main class="relative z-10 flex flex-col items-center justify-center w-full my-auto py-12">
+
+    <!-- Instruction hint (fades out on open) -->
+    <div id="openHint" class="text-center mb-8 transition-opacity duration-700">
+      <p class="text-xs tracking-[0.25em] text-amber-200/60 uppercase font-light">Sana bir mektup var</p>
+      <p class="text-sm text-amber-100/90 font-serif-classic italic mt-1">Açmak için dokun...</p>
+    </div>
+
+    <!-- The Envelope & Letter -->
+    <div id="envelope" class="envelope-wrapper select-none cursor-pointer">
+      
+      <!-- Folded Flap -->
+      <div class="envelope-flap"></div>
+
+      <!-- Wax Seal Button -->
+      <div id="sealBtn" class="wax-seal group" title="Mektubu Aç">
+        <svg class="w-6 h-6 text-amber-100/90 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <!-- Front Body of Envelope -->
+      <div class="absolute inset-0 bg-[#e7dbca] rounded-lg shadow-2xl z-4 overflow-hidden border border-[#d8c8b2]">
+        <!-- Bottom triangular fold shade -->
+        <div class="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/5 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- The Letter Itself -->
+      <article class="paper-letter paper-texture flex flex-col justify-between cursor-default border border-[#e5d8c6]">
+        
+        <!-- Header stamp / date accent -->
+        <div class="flex justify-between items-center text-[11px] tracking-widest uppercase text-amber-900/40 pb-2 border-b border-amber-900/10">
+          <span>Yalnızca Sana</span>
+          <span>∞</span>
+        </div>
+
+        <!-- Centerpiece Quote -->
+        <div class="my-auto py-6 text-center">
+          <h1 class="font-serif-classic text-2xl sm:text-3xl md:text-4xl italic text-[#26150e] font-semibold leading-relaxed tracking-wide">
+            “Kalbimin orta yerinde,<br>
+            bu nasıl bir cumhuriyet?”
+          </h1>
+        </div>
+
+        <!-- Closing Note -->
+        <div class="pt-4 border-t border-amber-900/10 text-right">
+          <p class="font-serif-classic italic text-sm text-[#4a3227] leading-relaxed">
+            Varlığınla aydınlanan her an için teşekkür ederim.
+          </p>
+          <span class="inline-block mt-1 text-xs tracking-wider text-amber-900/60 uppercase font-light">
+            Daima Seninle
+          </span>
+        </div>
+
+      </article>
+
+    </div>
+
+  </main>
+
+  <script>
+    // ----------------------------------------------------
+    // Minimal Ambient Particles (Candlelight Embers)
+    // ----------------------------------------------------
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 2 + 0.6,
+      speedY: Math.random() * 0.4 + 0.15,
+      speedX: (Math.random() - 0.5) * 0.25,
+      alpha: Math.random() * 0.4 + 0.1
+    }));
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.y -= p.speedY;
+        p.x += p.speedX;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+
+        ctx.fillStyle = `rgba(245, 158, 11, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(renderParticles);
+    }
+    renderParticles();
+
+    // ----------------------------------------------------
+    // Web Audio Fallback Synth (Infinite Loop Chords)
+    // ----------------------------------------------------
+    let audioCtx = null;
+    let isAudioStarted = false;
+
+    function playChordTone(freq, time, dur) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.045, time + 0.2);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(time);
+      osc.stop(time + dur);
+    }
+
+    function startWarmChords() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      const progression = [
+        [349.23, 440.00, 523.25, 659.25], // Fmaj7
+        [329.63, 392.00, 493.88, 587.33], // Em7
+        [293.66, 349.23, 440.00, 523.25], // Dm7
+        [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+      ];
+      let step = 0;
+
+      function loopChords() {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const chord = progression[step % progression.length];
+        chord.forEach((freq, i) => {
+          playChordTone(freq, now + i * 0.08, 4.4);
+        });
+        step++;
+      }
+
+      loopChords();
+      setInterval(loopChords, 4200);
+    }
+
+    // ----------------------------------------------------
+    // Continuous Audio & Single Tap Handling
+    // ----------------------------------------------------
+    const envelope = document.getElementById('envelope');
+    const openHint = document.getElementById('openHint');
+    const bgSong = document.getElementById('bgSong');
+    let isOpen = false;
+
+    function ensureMusicStarts() {
+      if (isAudioStarted) return;
+      isAudioStarted = true;
+
+      bgSong.volume = 0.8;
+      const playPromise = bgSong.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If local mp3 is not loaded, fallback seamlessly to ambient synth
+          startWarmChords();
+        });
+      } else {
+        startWarmChords();
+      }
+    }
+
+    function openEnvelope() {
+      if (!isOpen) {
+        isOpen = true;
+        envelope.classList.add('is-open');
+        openHint.style.opacity = '0';
+        setTimeout(() => { openHint.style.display = 'none'; }, 700);
+      }
+      ensureMusicStarts();
+    }
+
+    // Any interaction immediately starts the music and opens the letter
+    window.addEventListener('click', () => {
+      ensureMusicStarts();
+      openEnvelope();
+    }, { once: false });
+
+    window.addEventListener('touchstart', () => {
+      ensureMusicStarts();
+      openEnvelope();
+    }, { once: false });
+  </script>
+</body>
+</html>
