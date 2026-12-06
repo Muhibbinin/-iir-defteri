@@ -15,12 +15,12 @@
 <a class="yol" href="ozel.html"><span class="ikon" aria-hidden="true">♡</span><div class="kart-ic"><h2>Ona özel</h2><p>Sadece onun için yaptığım sayfalar.</p></div></a>
 </section>
 </main>
+<script src="js/data.js"></script>
 <script>
 const el=document.getElementById('hero-siir'),btn=document.getElementById('baska');let son=0;
 el.textContent=SIIRLER[0];
 btn.addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*SIIRLER.length)}while(i===son&&SIIRLER.length>1);son=i;el.classList.add('gizli');setTimeout(()=>{el.textContent=SIIRLER[i];el.classList.remove('gizli')},300)});
 </script>
 <footer>Bir şiir daha yazılacak.</footer>
-<script src="js/data.js"></script>
 <script src="js/tema.js" defer></script>
 </body></html>
