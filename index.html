@@ -1,71 +1,31 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sana Dair Satırlar</title>
-    <style>
-        body {
-            background-color: #121212;
-            color: #e0e0e0;
-            font-family: 'Georgia', serif;
-            line-height: 1.8;
-            max-width: 650px;
-            margin: 50px auto;
-            padding: 20px;
-            text-align: center;
-        }
-        h1 {
-            color: #f5c6cb;
-            font-weight: normal;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 15px;
-        }
-        .siir {
-            background-color: #1e1e1e;
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-        .siir h2 {
-            color: #d4a373;
-            font-size: 1.3em;
-            margin-bottom: 15px;
-        }
-        .tarih {
-            font-size: 0.85em;
-            color: #888;
-            margin-top: 15px;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>Sana Dair Satırlar</h1>
-
-    <div class="siir">
-        <h2>Birinci Şiir Başlığı</h2>
-        <p>
-            Birinci dize buraya gelecek,<br>
-            İkinci dize hemen altına,<br>
-            Üçüncü dize kalbinden dökülen,<br>
-            Dördüncü dize tamamlayacak.
-        </p>
-        <div class="tarih">Aralık 2026</div>
-    </div>
-
-    <div class="siir">
-        <h2>İkinci Şiir Başlığı</h2>
-        <p>
-            Yeni bir dörtlük eklemek istersen,<br>
-            Bu bloğu kopyalayıp çoğaltabilirsin,<br>
-            Satır sonlarına &lt;br&gt; koymayı unutma,<br>
-            Böylece dizeler alt alta görünür.
-        </p>
-        <div class="tarih">Aralık 2026</div>
-    </div>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Şiirlerim</title></head><body>
+<header class="nav"><a class="marka" href="index.html">Şiirlerim</a>
+<nav aria-label="Ana menü"><ul>
+<li><a href="index.html" aria-current="page">Ana sayfa</a></li>
+<li><a href="siirler.html">Şiirler</a></li>
+<li><a href="ozel.html">Ona özel</a></li>
+</ul></nav></header>
+<main>
+<section class="hero">
+<div class="ay" aria-hidden="true"></div>
+<div class="siir" id="hero-siir" aria-live="polite"></div>
+<button class="baska" id="baska" type="button">Başka bir şiir</button>
+</section>
+<section class="yollar">
+<a class="yol" href="siirler.html"><h2>Şiirler</h2><p>Hepsini baştan sona oku.</p></a>
+<a class="yol" href="ozel.html"><h2>Ona özel</h2><p>Sadece onun için yaptığım sayfalar.</p></a>
+</section>
+</main>
+<footer>Bir şiir daha yazılacak.</footer>
+<script src="js/data.js"></script>
+<script>
+const el=document.getElementById('hero-siir'), btn=document.getElementById('baska');
+let son=-1;
+function goster(){
+  let i; do{ i=Math.floor(Math.random()*SIIRLER.length) }while(i===son && SIIRLER.length>1);
+  son=i; el.classList.add('gizli');
+  setTimeout(()=>{ el.textContent=SIIRLER[i]; el.classList.remove('gizli') },300);
+}
+el.textContent=SIIRLER[0]; son=0;
+btn.addEventListener('click',goster);
+</script></body></html>
