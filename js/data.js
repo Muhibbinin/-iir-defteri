@@ -64,6 +64,7 @@ yeni bir dunya verdin`,
 // ÖZEL SAYFALAR: ozel/ klasörüne attığın dosyaları buraya yaz.
 // dosya: ozel/ içindeki dosya adı, baslik: sayfada görünecek isim
 const OZEL = [
-  { dosya: "Güzelime.html", baslik: "Güzelime", not: "Bir gül, bir mektup" }
-  // { dosya: "baska-sayfa.html", baslik: "Başlık", not: "Kısa açıklama" },
+  { dosya: "Balıma.html", baslik: "İLK yaptıgım Sayfa", not: "Bir gül, bir mektu" }
+{ dosya: "Defnem.ehtml", baslik: "Özür Mektubu", not: "Yaptıgımı geri alamam ama telafi etmeyi deneyebilirim" },
+ // { dosya: "baska-sayfa.html", baslik: "Başlık", not: "Kısa açıklama" },
 ];
