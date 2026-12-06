@@ -11,6 +11,7 @@
 <h2 class="ayrac">Birlikte biriktirdiklerimiz</h2>
 <ul class="liste" id="liste"></ul>
 </main>
+<script src="js/data.js"></script>
 <script>
 const ul=document.getElementById('liste'),IKON=['✉','❀','♡'];
 if(!OZEL.length){ul.outerHTML='<p class="bos">Henüz sayfa eklenmedi. js/data.js içindeki OZEL listesine ekle.</p>'}
@@ -24,6 +25,5 @@ const ok=document.createElement('span');ok.className='ok';ok.textContent='→';o
 a.append(ik,ic,ok);li.append(a);ul.append(li)});
 </script>
 <footer>Bir şiir daha yazılacak.</footer>
-<script src="js/data.js"></script>
 <script src="js/tema.js" defer></script>
 </body></html>
