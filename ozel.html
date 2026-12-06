@@ -1,139 +1,29 @@
-
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <title>Ona özel</title>
-</head>
-<body class="ozel-body">
-
-<header class="nav">
-  <a class="marka" href="index.html">Şiirlerim</a>
-  <nav aria-label="Ana menü">
-    <ul>
-      <li><a href="index.html">Ana sayfa</a></li>
-      <li><a href="siirler.html">Şiirler</a></li>
-      <li><a href="ozel.html" aria-current="page">Ona özel</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main class="bahce-main">
-
-  <section class="bahce-hero">
-    <div class="bahce-ay"></div>
-    <span class="bahce-kucuk">SADECE SANA AİT BİR KÖŞE</span>
-    <h1>Ona özel</h1>
-    <p>Bazı şeyler, birini tanıdıkça güzelleşir.</p>
-    <div class="ince-sus">✧ ───────── ✧</div>
-  </section>
-
-  <section class="ozel-linkler">
-    <h2>Birlikte biriktirdiklerimiz</h2>
-    <div class="ozel-kartlar" id="ozel-kartlar"></div>
-  </section>
-
-  <section class="bahce">
-    <div class="bahce-baslik">
-      <span>✧</span>
-      <h2>Senin Bahçen</h2>
-      <span>✧</span>
-    </div>
-
-    <p class="bahce-aciklama">
-      Her çiçeğin ayrı bir güzelliği var.
-    </p>
-
-    <div class="cicekler">
-
-      <details class="cicek">
-        <summary>
-          <span class="cicek-cizim sakayik">🌸</span>
-          <strong>Şakayık</strong>
-          <span class="cicek-isaret">✧</span>
-        </summary>
-        <p>Kat kat açan güzelliğiyle, her bakışta başka bir ayrıntı.</p>
-      </details>
-
-      <details class="cicek">
-        <summary>
-          <span class="cicek-cizim zambak">🪷</span>
-          <strong>Zambak</strong>
-          <span class="cicek-isaret">✧</span>
-        </summary>
-        <p>Zarafetin en sade hâli.</p>
-      </details>
-
-      <details class="cicek">
-        <summary>
-          <span class="cicek-cizim orkide">🪻</span>
-          <strong>Orkide</strong>
-          <span class="cicek-isaret">✧</span>
-        </summary>
-        <p>Kendine özgü, narin ve unutulmaz.</p>
-      </details>
-
-      <details class="cicek">
-        <summary>
-          <span class="cicek-cizim papatya">🌼</span>
-          <strong>Papatya</strong>
-          <span class="cicek-isaret">✧</span>
-        </summary>
-        <p>İnsanın yüzünde sebepsiz bir gülümseme bırakan güzellik.</p>
-      </details>
-
-      <details class="cicek">
-        <summary>
-          <span class="cicek-cizim gul">🌹</span>
-          <strong>Gül</strong>
-          <span class="cicek-isaret">✧</span>
-        </summary>
-        <p>Bazen tek bir çiçek, anlatılmak istenen her şeyi anlatır.</p>
-      </details>
-
-    </div>
-  </section>
-
-  <section class="bahce-son">
-    <span>☾</span>
-    <p>
-      Bazı güzellikler anlatılmaz, sadece seyredilir.
-      Bu bahçede de senin sevdiklerinden biraz var.
-    </p>
-  </section>
-
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Ona özel</title></head><body>
+<header class="nav"><a class="marka" href="index.html"><span class="hilal" aria-hidden="true"></span>Şiirlerim</a>
+<nav aria-label="Ana menü"><ul>
+<li><a href="index.html">Ana sayfa</a></li>
+<li><a href="siirler.html">Şiirler</a></li>
+<li><a href="ozel.html" aria-current="page">Ona özel</a></li>
+</ul></nav></header>
+<main>
+<h1 class="baslik">Ona özel</h1>
+<p class="alt">Bazı şeyler, birini tanıdıkça güzelleşir.</p>
+<h2 class="ayrac">Birlikte biriktirdiklerimiz</h2>
+<ul class="liste" id="liste"></ul>
 </main>
-
-<footer>Bir şiir daha yazılacak.</footer>
-
-<script src="js/data.js"></script>
 <script>
-const kartlar = document.getElementById('ozel-kartlar');
-
-OZEL.forEach(o => {
-  const a = document.createElement('a');
-  a.className = 'ozel-kart';
-  a.href = 'ozel/' + encodeURIComponent(o.dosya);
-
-  const baslik = document.createElement('strong');
-  baslik.textContent = o.baslik;
-  a.append(baslik);
-
-  if (o.not) {
-    const not = document.createElement('span');
-    not.textContent = o.not;
-    a.append(not);
-  }
-
-  a.innerHTML += '<span class="kart-ok">↗</span>';
-  kartlar.append(a);
-});
+const ul=document.getElementById('liste'),IKON=['✉','❀','♡'];
+if(!OZEL.length){ul.outerHTML='<p class="bos">Henüz sayfa eklenmedi. js/data.js içindeki OZEL listesine ekle.</p>'}
+OZEL.forEach((o,i)=>{const li=document.createElement('li'),a=document.createElement('a');
+a.href='ozel/'+encodeURIComponent(o.dosya);
+const ik=document.createElement('span');ik.className='ikon';ik.textContent=o.ikon||IKON[i%IKON.length];ik.setAttribute('aria-hidden','true');
+const ic=document.createElement('div');ic.className='kart-ic';
+const s=document.createElement('strong');s.textContent=o.baslik;ic.append(s);
+if(o.not){const n=document.createElement('span');n.textContent=o.not;ic.append(n)}
+const ok=document.createElement('span');ok.className='ok';ok.textContent='→';ok.setAttribute('aria-hidden','true');
+a.append(ik,ic,ok);li.append(a);ul.append(li)});
 </script>
-
-</body>
-</html>
+<footer>Bir şiir daha yazılacak.</footer>
+<script src="js/data.js"></script>
+<script src="js/tema.js" defer></script>
+</body></html>
