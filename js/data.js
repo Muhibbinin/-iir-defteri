@@ -64,11 +64,8 @@ yeni bir dunya verdin`,
 // ÖZEL SAYFALAR: ozel/ klasörüne attığın dosyaları buraya yaz.
 // dosya: ozel/ içindeki dosya adı, baslik: sayfada görünecek isim
 
- const OZEL = [
+const OZEL = [
   { dosya: "Balıma.html", baslik: "İLK yaptıgım Sayfa", not: "Bir gül, bir mektup" },
-  { dosya: "Defnem.html", baslik: "Özür Mektubu", not: "Yaptıgımı geri alamam ama telafi etmeyi deneyebilirim" },
+  { dosya: "Defneme.html", baslik: "Özür Mektubu", not: "Yaptıgımı geri alamam ama telafi etmeyi deneyebilirim" },
   { dosya: "Kalbimin_Orta_Yerinde.html", baslik: "Kalbimin Tam orta Yerinde", not: "Kalbimin orta yerinde bu nasıl bir cumhuriyet" }
-
-
-  // { dosya: "baska-sayfa.html", baslik: "Başlık", not: "Kısa açıklama" },
 ];
