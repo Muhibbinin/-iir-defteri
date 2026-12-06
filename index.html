@@ -1,5 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>Şiirlerim</title>
+</head>
+
+<body>
+
+<header class="nav">
+  <a class="marka" href="index.html">Şiirlerim</a>
+
+  <nav aria-label="Ana menü">
+    <ul>
+      <li><a href="index.html" aria-current="page">Ana sayfa</a></li>
+      <li><a href="siirler.html">Şiirler</a></li>
+      <li><a href="ozel.html">Ona özel</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+
+    <div class="ay" aria-hidden="true"></div>
+
+    <div class="siir" id="hero-siir" aria-live="polite"></div>
+
+    <button class="baska" id="baska" type="button">
+      Başka bir şiir
+    </button>
+
+  </section>
+
+  <section class="yollar">
+
+    <a class="yol" href="siirler.html">
+      <h2>Şiirler</h2>
+      <p>Hepsini baştan sona oku.</p>
+    </a>
+
+    <a class="yol" href="ozel.html">
+      <h2>Ona özel</h2>
+      <p>Sadece onun için yaptığım sayfalar.</p>
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  Bir şiir daha yazılacak.
+</footer>
+
 <script src="js/data.js"></script>
+
 <script>
 const el = document.getElementById('hero-siir');
 const btn = document.getElementById('baska');
@@ -11,6 +76,7 @@ function goster() {
   if (SIIRLER.length < 2) return;
 
   let i;
+
   do {
     i = Math.floor(Math.random() * SIIRLER.length);
   } while (i === son);
@@ -27,7 +93,9 @@ function goster() {
 }
 
 el.textContent = SIIRLER[0];
+
 btn.addEventListener('click', goster);
 </script>
+
 </body>
 </html>
