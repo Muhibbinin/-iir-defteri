@@ -1,71 +1,138 @@
-// ŞİİRLER: yeni şiir eklemek için en alta yeni bir `...` bloğu ekle, virgül koymayı unutma.
-// Satır sonu = yeni satır, boş satır = kıta (bölüm) arası.
+
 const SIIRLER = [
-`Ey aşk razıyım gel
 
-Hasretinden öldür beni
+`Ey aşk, razıyım gel,
 
-Sonra her gün bir busenle yeniden doğdur beni
+Hasretinden öldür beni,
+Sonra her gün bir busenle yeniden doğur beni.
 
-Güneşinle yak beni
+Güneşinle yak beni,
+Ay ışığında o kahve gözlerinle izle beni.
 
-Ay ışığında o kahve gözlerle izle beni
+İşte o zaman huzur bulur
+Bu kalp belki.`,
 
-İşte o zaman huzur bulur bu kalp belki`,
+`Ben seni ne kalbimle sevdim,
+Ne de aklımla.
 
-`Ben seni ne kalbimle sevdim
+Olur da kalp durur,
+Akıl unutur.
 
-Ne de aklimla
+Ben seni ruhumla sevdim;
+O ne durur,
+Ne de unutur.`,
 
-Olurda kalp durur akil unutur
+`Tek nefeste anlatamam belki,
+O kadar kolay yaşamadım.
 
-Ben seni ruhumla sevdim
+Ama yıldızlarla parlama
+Şansım olsa dahi,
+Seninle yağmurun altında
+Islanmayı seçerdim.`,
 
-O ne durur
+`Kapı kapı gezip arasam,
+İnsan bulabilir mi hiç kendini?
 
-Ne de unutur`,
+Çok uzakta değildir belki,
+Bakınca her şeyi unutturan
+O gözlerin gibi.`,
 
-`Tek nefeste anlatamam belki
+`Hasretinden kül olmuş bu kalp
+Tekrar alev alır mı?
 
-O kadar kolay yasamadim
+Akan su donar mı?
+Bu kalp sana vurulmuş,
+Başkası için atar mı?`,
 
-Ama yildizlarla parlama
-sansim olsa dahi senjnle
+`Tutmak için özlerdi ellerim,
+Gül yüzünü gözlerdi gözlerim.
 
-yagmurun altında
-islanmayi secerdim`,
+Sesini duysam titrer dizlerim,
+Sensizlikten kül oldu günlerim.`,
 
-`kapı kapı gezi arasam
-insan bulailirmi hiç kendini
-cok uzakta degildir belki
-bakıpta herseyi unutturna gozlerin gibi`,
+`Bir damla istedim, bir derya verdin.
+Her anıma renk, ömrüme mana verdin.
 
-`hasretinden kül olmus bu kalp tekrar alev alırmı
-akan su donarmı
-bu kalp sana vurulmus
-baskası için atarmı`,
+Yıllarca tek bir mutluluğun uğramadığı
+Dünyama bir kapı açtın,
+Bana yeni bir dünya verdin.`,
 
-`Tutmak için özlerdi ellerim
+`Muazzam bir ihtimalsin;
 
-Gül yüzünü gözlerdi gözlerim
+Gökyüzüne dokunmak gibi,
+Bütün maviliklerin sahibi olmak gibi.
 
-Sesini duysam titrer dizlerim
+Hani nasıl desem...
+Mutlu olmak gibi.`,
 
-Sensizlikten kül oldu günlerim`,
+// Yeni şiirler
 
-`bir damla istedim bir derya verdin
-her anıma renk omrume mana verdin
-yıllarca o tek mutlulugun girmedigi dunyamı yıkıp
-yeni bir dunya verdin`,
+`Bazen bir insan gelir,
+Dünya aynı dünya değildir artık.
 
-`muazzam bir ihtimalsin gok yuzune dokunmak gibi tum maviliklerin sahibi olmak gibi hani nasıl desem mutlu olmak gibi`
+Gökyüzü yine mavidir,
+Ay yine geceleri doğar.
+
+Ama insan,
+İlk defa bir yere ait hisseder kendini.
+
+Benim için o yer,
+Senin yanındır.`,
+
+`Kahve gözlerinde kaybolmak değil,
+Orada kendimi bulmak istiyorum.
+
+Bir ömürlük sözler vermekten önce,
+Birlikte sıradan günler yaşamak istiyorum.
+
+Bir kahve,
+Biraz yağmur,
+Bir de sen...
+
+Bana kalsa
+Mutluluk tam olarak bu.`,
+
+`Belki bir gün,
+Yorgun bir günün sonunda
+Başını omzuma bırakırsın.
+
+Ne geçmişi konuşuruz,
+Ne de yarını düşünürüz.
+
+Sadece aynı gökyüzünün altında
+Aynı sessizliği paylaşırız.
+
+Ve ben o an anlarım:
+Bazı dualar sessizce kabul olur.`,
+
+`Ay her gece başka bir yere doğar,
+Yıldızlar her gece başka türlü parlar.
+
+Ama benim gözüm
+Hep aynı güzelliği arar.
+
+Bazen bir çift gözde
+Bütün gökyüzü saklıdır.
+
+Ben kendi gökyüzümü
+Senin gözlerinde buldum.`
+
 ];
 
-// ÖZEL SAYFALAR: ozel/ klasörüne attığın dosyaları buraya yaz.
-// dosya: ozel/ içindeki dosya adı, baslik: sayfada görünecek isim
-
 const OZEL = [
-  { dosya: "Balıma.html", baslik: "İLK yaptıgım Sayfa", not: "Bir gül, bir mektup" },
-  { dosya: "Defneme.html", baslik: "Özür Mektubu", not: "Yaptıgımı geri alamam ama telafi etmeyi deneyebilirim" },
-  { dosya: "Kalbimin_Orta_Yerinde.html", baslik: "Kalbimin Tam orta Yerinde", not: "Kalbimin orta yerinde bu nasıl bir cumhuriyet" }
+  {
+    dosya: "Balıma.html",
+    baslik: "İlk Yaptığım Sayfa",
+    not: "Bir gül, bir mektup."
+  },
+  {
+    dosya: "Defneme.html",
+    baslik: "Özür Mektubu",
+    not: "Yaptığımı geri alamam ama telafi etmeyi deneyebilirim."
+  },
+  {
+    dosya: "Kalbimin_Orta_Yerinde.html",
+    baslik: "Kalbimin Tam Orta Yerinde",
+    not: "Kalbimin orta yerinde, bu nasıl bir cumhuriyet?"
+  }
 ];
