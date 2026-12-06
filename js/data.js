@@ -66,5 +66,7 @@ yeni bir dunya verdin`,
 const OZEL = [
   { dosya: "Balıma.html", baslik: "İLK yaptıgım Sayfa", not: "Bir gül, bir mektu" }
 { dosya: "Defnem.ehtml", baslik: "Özür Mektubu", not: "Yaptıgımı geri alamam ama telafi etmeyi deneyebilirim" },
- // { dosya: "baska-sayfa.html", baslik: "Başlık", not: "Kısa açıklama" },
+   { dosya: "Kalbimin_Orta_Yerinde.html", baslik: "Kalbimin Tam orta Yerinde", not: "Kalbimin orta yerinde bu nasıl bir cumhuriyet" }
+
+  // { dosya: "baska-sayfa.html", baslik: "Başlık", not: "Kısa açıklama" },
 ];
