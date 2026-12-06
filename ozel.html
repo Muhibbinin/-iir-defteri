@@ -4,22 +4,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
-
   <title>Ona özel</title>
 </head>
-
-<body>
+<body class="ozel-body">
 
 <header class="nav">
   <a class="marka" href="index.html">Şiirlerim</a>
-
   <nav aria-label="Ana menü">
     <ul>
       <li><a href="index.html">Ana sayfa</a></li>
@@ -29,205 +23,105 @@
   </nav>
 </header>
 
-<main>
+<main class="bahce-main">
 
-  <h1 class="baslik">Ona özel</h1>
-  <p class="alt">Bazı şeyler, birini tanıdıkça güzelleşir.</p>
-
-  <!-- Hazırlanan özel sayfalar -->
-
-  <section class="ozel-sayfalar">
-    <h2 class="bolum-baslik">Birlikte biriktirdiklerimiz</h2>
-
-    <ul class="liste" id="liste"></ul>
+  <section class="bahce-hero">
+    <div class="bahce-ay"></div>
+    <span class="bahce-kucuk">SADECE SANA AİT BİR KÖŞE</span>
+    <h1>Ona özel</h1>
+    <p>Bazı şeyler, birini tanıdıkça güzelleşir.</p>
+    <div class="ince-sus">✧ ───────── ✧</div>
   </section>
 
-  <!-- Onun küçük dünyası -->
+  <section class="ozel-linkler">
+    <h2>Birlikte biriktirdiklerimiz</h2>
+    <div class="ozel-kartlar" id="ozel-kartlar"></div>
+  </section>
 
-  <section class="kucuk-dunya">
-
-    <div class="bolum-giris">
-      <span class="bolum-ust">KÜÇÜK BİR DÜNYA</span>
-      <h2>Onun Küçük Dünyası</h2>
-      <p>
-        Sevdiği çiçeklerden küçük mutluluklarına,
-        onu gülümseten şeylerden hayallerine...
-      </p>
+  <section class="bahce">
+    <div class="bahce-baslik">
+      <span>✧</span>
+      <h2>Senin Bahçen</h2>
+      <span>✧</span>
     </div>
 
-    <!-- Çiçekler -->
+    <p class="bahce-aciklama">
+      Her çiçeğin ayrı bir güzelliği var.
+    </p>
 
-    <div class="alt-baslik">
-      <h3>Çiçekleri</h3>
-      <p>Her birinin kendine özgü bir güzelliği var.</p>
-    </div>
+    <div class="cicekler">
 
-    <div class="cicek-grid">
+      <details class="cicek">
+        <summary>
+          <span class="cicek-cizim sakayik">🌸</span>
+          <strong>Şakayık</strong>
+          <span class="cicek-isaret">✧</span>
+        </summary>
+        <p>Kat kat açan güzelliğiyle, her bakışta başka bir ayrıntı.</p>
+      </details>
 
-      <article class="cicek-kart sakayik">
-        <div class="cicek-resim">
-          <span>✿</span>
-        </div>
-        <h4>Şakayık</h4>
-        <p>Kat kat güzelliğiyle, her bakışta başka bir ayrıntı.</p>
-      </article>
+      <details class="cicek">
+        <summary>
+          <span class="cicek-cizim zambak">🪷</span>
+          <strong>Zambak</strong>
+          <span class="cicek-isaret">✧</span>
+        </summary>
+        <p>Zarafetin en sade hâli.</p>
+      </details>
 
-      <article class="cicek-kart zambak">
-        <div class="cicek-resim">
-          <span>❀</span>
-        </div>
-        <h4>Zambak</h4>
-        <p>Sade ama kendini fark ettiren bir güzellik.</p>
-      </article>
+      <details class="cicek">
+        <summary>
+          <span class="cicek-cizim orkide">🪻</span>
+          <strong>Orkide</strong>
+          <span class="cicek-isaret">✧</span>
+        </summary>
+        <p>Kendine özgü, narin ve unutulmaz.</p>
+      </details>
 
-      <article class="cicek-kart orkide">
-        <div class="cicek-resim">
-          <span>✾</span>
-        </div>
-        <h4>Orkide</h4>
-        <p>Zarif, kendine özgü ve unutulması zor.</p>
-      </article>
+      <details class="cicek">
+        <summary>
+          <span class="cicek-cizim papatya">🌼</span>
+          <strong>Papatya</strong>
+          <span class="cicek-isaret">✧</span>
+        </summary>
+        <p>İnsanın yüzünde sebepsiz bir gülümseme bırakan güzellik.</p>
+      </details>
 
-      <article class="cicek-kart papatya">
-        <div class="cicek-resim">
-          <span>❁</span>
-        </div>
-        <h4>Papatya</h4>
-        <p>İnsanın içini sebepsiz yere güzelleştiren bir çiçek.</p>
-      </article>
-
-      <article class="cicek-kart gul">
-        <div class="cicek-resim">
-          <span>✿</span>
-        </div>
-        <h4>Gül</h4>
+      <details class="cicek">
+        <summary>
+          <span class="cicek-cizim gul">🌹</span>
+          <strong>Gül</strong>
+          <span class="cicek-isaret">✧</span>
+        </summary>
         <p>Bazen tek bir çiçek, anlatılmak istenen her şeyi anlatır.</p>
-      </article>
+      </details>
 
     </div>
+  </section>
 
-    <!-- Küçük mutluluklar -->
-
-    <div class="alt-baslik">
-      <h3>Küçük mutlulukları</h3>
-      <p>Bazen mutluluk gerçekten bir avuç mısırdır.</p>
-    </div>
-
-    <div class="mutluluk-grid">
-
-      <article class="mutluluk-kart">
-        <div class="mutluluk-sembol">🍿</div>
-        <div>
-          <h4>Patlamış mısır</h4>
-          <p>Güzel bir film ve kocaman bir kâse.</p>
-        </div>
-      </article>
-
-      <article class="mutluluk-kart">
-        <div class="mutluluk-sembol">🌽</div>
-        <div>
-          <h4>Süt mısır</h4>
-          <p>Küçük ama mutlu eden lezzetlerden biri.</p>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- Zootopia -->
-
-    <div class="alt-baslik">
-      <h3>Sevdiği ikili</h3>
-      <p>Biri tilki, diğeri tavşan. Birlikte güzel bir hikâye.</p>
-    </div>
-
-    <article class="zootopia-kart">
-
-      <div class="zootopia-karakter">
-        <span>🦊</span>
-        <div>
-          <h4>Nick Wilde</h4>
-          <p>Zootopia'nın tilkisi.</p>
-        </div>
-      </div>
-
-      <div class="zootopia-orta">+</div>
-
-      <div class="zootopia-karakter">
-        <span>🐰</span>
-        <div>
-          <h4>Judy Hopps</h4>
-          <p>Zootopia'nın tavşanı.</p>
-        </div>
-      </div>
-
-      <p class="zootopia-not">
-        Bazen birbirinden çok farklı iki karakter,
-        en güzel hikâyeyi birlikte yazar.
-      </p>
-
-    </article>
-
-    <!-- Tıp -->
-
-    <div class="alt-baslik">
-      <h3>Bir hayalin peşinde</h3>
-      <p>Geleceğe uzanan emek dolu bir yolculuk.</p>
-    </div>
-
-    <article class="tip-kart">
-
-      <div class="tip-sembol">⚕</div>
-
-      <div class="tip-icerik">
-        <span>GELECEĞE DAİR</span>
-        <h4>Bir gün doktor olacaksın.</h4>
-
-        <p>
-          Uzun dersler, uykusuz geceler, sınavlar ve
-          bazen yorucu günler...
-
-          Belki yol her zaman kolay olmayacak.
-          Ama bugün emek verdiğin her şey,
-          yarın gerçekleştireceğin hayalin bir parçası.
-
-          Umarım bir gün beyaz önlüğünü giydiğinde
-          bugünleri gülümseyerek hatırlarsın.
-        </p>
-      </div>
-
-    </article>
-
-    <div class="son-not">
-      <div class="son-not-ay">☾</div>
-      <p>
-        Bunların hepsi küçük ayrıntılar belki.
-        Ama bir insanı güzel yapan şey,
-        bazen tam da bu küçük ayrıntılardır.
-      </p>
-    </div>
-
+  <section class="bahce-son">
+    <span>☾</span>
+    <p>
+      Bazı güzellikler anlatılmaz, sadece seyredilir.
+      Bu bahçede de senin sevdiklerinden biraz var.
+    </p>
   </section>
 
 </main>
 
-<footer>
-  Bir şiir daha yazılacak.
-</footer>
+<footer>Bir şiir daha yazılacak.</footer>
 
 <script src="js/data.js"></script>
-
 <script>
-const ul = document.getElementById('liste');
+const kartlar = document.getElementById('ozel-kartlar');
 
 OZEL.forEach(o => {
-  const li = document.createElement('li');
   const a = document.createElement('a');
-
+  a.className = 'ozel-kart';
   a.href = 'ozel/' + encodeURIComponent(o.dosya);
 
   const baslik = document.createElement('strong');
   baslik.textContent = o.baslik;
-
   a.append(baslik);
 
   if (o.not) {
@@ -236,8 +130,8 @@ OZEL.forEach(o => {
     a.append(not);
   }
 
-  li.append(a);
-  ul.append(li);
+  a.innerHTML += '<span class="kart-ok">↗</span>';
+  kartlar.append(a);
 });
 </script>
 
