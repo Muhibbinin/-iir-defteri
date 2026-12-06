@@ -1,1 +1,56 @@
 
+:root{
+  --gece:#171b30; --gece2:#20253f; --ay:#ece8f4; --ay-soluk:#a9a6bf;
+  --kahve:#c08a5e; --cizgi:rgba(236,232,244,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(900px 600px at 80% -10%,#2b3158 0%,transparent 60%),var(--gece);
+  color:var(--ay);font-family:"Jost",system-ui,sans-serif;line-height:1.7;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--kahve);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;max-width:960px;width:100%;margin:0 auto}
+.nav .marka{font-family:"Cormorant Garamond",serif;font-size:1.4rem;text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none}
+.nav ul a{text-decoration:none;color:var(--ay-soluk);padding-bottom:2px;border-bottom:1px solid transparent}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ay);border-color:var(--kahve)}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:0 1.5rem 4rem}
+
+.siir{font-family:"Cormorant Garamond",serif;font-size:clamp(1.35rem,3.2vw,1.9rem);line-height:1.6;white-space:pre-line;font-weight:500}
+.siir-kita{margin-bottom:1.1rem}
+
+/* Ana sayfa */
+.hero{display:grid;place-items:center;text-align:center;padding:clamp(2rem,8vh,5rem) 0 2.5rem;position:relative}
+.ay{width:64px;height:64px;border-radius:50%;background:var(--ay);box-shadow:0 0 60px 12px rgba(236,232,244,.28);margin-bottom:2.2rem}
+.hero .siir{max-width:30ch;transition:opacity .5s}
+.hero .siir.gizli{opacity:0}
+.baska{margin-top:2rem;background:none;border:1px solid var(--cizgi);color:var(--ay-soluk);padding:.55rem 1.2rem;border-radius:999px;font:inherit;cursor:pointer}
+.baska:hover{color:var(--ay);border-color:var(--kahve)}
+.yollar{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.yol{display:block;text-decoration:none;padding:1.6rem;border:1px solid var(--cizgi);border-radius:6px;background:var(--gece2);transition:border-color .2s}
+.yol:hover{border-color:var(--kahve)}
+.yol h2{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600}
+.yol p{color:var(--ay-soluk)}
+
+/* Şiirler */
+.baslik{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,5vw,3rem);margin:1.5rem 0 .3rem;font-weight:600}
+.alt{color:var(--ay-soluk);margin-bottom:2.5rem}
+.siir-blok{padding:2.4rem 0;border-top:1px solid var(--cizgi);scroll-margin-top:1rem}
+.siir-blok:target .siir{color:#fff}
+.siir-blok .link{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--ay-soluk);text-decoration:none}
+.siir-blok .link:hover{color:var(--kahve)}
+
+/* Özel */
+.liste{list-style:none;display:grid;gap:1rem}
+.liste a{display:block;padding:1.3rem 1.5rem;border:1px solid var(--cizgi);border-radius:6px;background:var(--gece2);text-decoration:none}
+.liste a:hover{border-color:var(--kahve)}
+.liste strong{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600;display:block}
+.liste span{color:var(--ay-soluk)}
+.bos{color:var(--ay-soluk)}
+
+footer{text-align:center;color:var(--ay-soluk);font-size:.85rem;padding:1.5rem}
+@media (max-width:640px){.yollar{grid-template-columns:1fr}.nav{flex-direction:column;gap:.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
