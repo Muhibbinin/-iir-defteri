@@ -21,6 +21,5 @@ const el=document.getElementById('hero-siir'),btn=document.getElementById('baska
 el.textContent=SIIRLER[0];
 btn.addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*SIIRLER.length)}while(i===son&&SIIRLER.length>1);son=i;el.classList.add('gizli');setTimeout(()=>{el.textContent=SIIRLER[i];el.classList.remove('gizli')},300)});
 </script>
-<footer>Bir şiir daha yazılacak.</footer>
 <script src="js/tema.js" defer></script>
 </body></html>
