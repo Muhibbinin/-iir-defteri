@@ -12,6 +12,37 @@ Ay ışığında o kahve gözlerinle izle beni.
 İşte o zaman huzur bulur
 Bu kalp belki.`,
 
+ `Uzaktan seviyorum seni!
+Kokunu alamadan,
+Boynuna sarılamadan.
+Yüzüne dokunamadan.
+Sadece seviyorum!
+
+Öyle uzaktan seviyorum seni!
+Elini tutmadan.
+Yüreğine dokunmadan.
+Gözlerinde dalıp dalıp gitmeden.
+Şu üç günlük sevdalara inat,
+Serserice değil adam gibi seviyorum.
+
+Öyle uzaktan seviyorum seni,
+Yanaklarına sızan iki damla yaşını silmeden.
+En çılgın kahkahalarına ortak olmadan.
+En sevdiğin şarkıyı beraber mırıldanmadan.
+Öyle uzaktan seviyorum seni!
+
+Kırmadan,
+Dökmeden,
+Parçalamadan,
+Üzmeden,
+Ağlatmadan uzaktan seviyorum.
+
+Öyle uzaktan seviyorum seni;
+Sana söylemek istediğim her kelimeyi,
+Dilimde parçalayarak seviyorum.
+Damla damla dökülürken kelimelerim,
+Masum beyaz bir kağıtta seviyorum.`, 
+
 `Ben seni ne kalbimle sevdim,
 Ne de aklımla.
 
@@ -44,11 +75,7 @@ Akan su donar mı?
 Bu kalp sana vurulmuş,
 Başkası için atar mı?`,
 
-`Tutmak için özlerdi ellerim,
-Gül yüzünü gözlerdi gözlerim.
-
-Sesini duysam titrer dizlerim,
-Sensizlikten kül oldu günlerim.`,
+``,
 
 `Bir damla istedim, bir derya verdin.
 Her anıma renk, ömrüme mana verdin.
@@ -65,7 +92,11 @@ Bütün maviliklerin sahibi olmak gibi.
 Hani nasıl desem...
 Mutlu olmak gibi.`,
 
-// Yeni şiirler
+ `Mesafenin önemi yoktur,
+ burnunun dibinde olsa ne olacak seni anlamıyorsa; 
+ ama birisi vardır ki dünyanın öbür ucunda,
+ en ihtiyaç duyduğun anda iki satırıyla bile olsa bir çırpıda yanı başında. 
+ Mesafe uzaklıklarda değil, mesafe fedakârlıkta`, 
 
 `Bazen bir insan gelir,
 Dünya aynı dünya değildir artık.
@@ -77,20 +108,7 @@ Ama insan,
 İlk defa bir yere ait hisseder kendini.
 
 Benim için o yer,
-Senin yanındır.`,
-
-`Kahve gözlerinde kaybolmak değil,
-Orada kendimi bulmak istiyorum.
-
-Bir ömürlük sözler vermekten önce,
-Birlikte sıradan günler yaşamak istiyorum.
-
-Bir kahve,
-Biraz yağmur,
-Bir de sen...
-
-Bana kalsa
-Mutluluk tam olarak bu.`,
+Sensin.`,
 
 `Belki bir gün,
 Yorgun bir günün sonunda
@@ -104,19 +122,6 @@ Aynı sessizliği paylaşırız.
 
 Ve ben o an anlarım:
 Bazı dualar sessizce kabul olur.`,
-
-`Ay her gece başka bir yere doğar,
-Yıldızlar her gece başka türlü parlar.
-
-Ama benim gözüm
-Hep aynı güzelliği arar.
-
-Bazen bir çift gözde
-Bütün gökyüzü saklıdır.
-
-Ben kendi gökyüzümü
-Senin gözlerinde buldum.`
-
 ];
 
 const OZEL = [
